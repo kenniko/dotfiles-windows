@@ -69,10 +69,12 @@ Afterward, open **Spotify** and **Discord** once to sign in, then open a new ter
 cd "$HOME\dotfiles"
 powershell -ExecutionPolicy Bypass -File .\dotfiles.ps1 restore
 ```
+
 To install and link **Nilesoft Shell** (`shell.nss` and `imports`) directly from PowerShell (run as Administrator):
 
 ```powershell
 .\link-nilesoft.ps1
+```
 
 ---
 
@@ -81,9 +83,3 @@ To install and link **Nilesoft Shell** (`shell.nss` and `imports`) directly from
 - **Inspiration & Layout:** Inspired by [Caelestia Hyprland](https://github.com/caelestia-dots/caelestia)
 - **Theme & Character:** Crimson aesthetic inspired by **Jabami Yumeko** (*Kakegurui*)
 - **Ecosystem:** [fastfetch](https://github.com/fastfetch-cli/fastfetch), [komorebi](https://github.com/LGUG2Z/komorebi), [whkd](https://github.com/LGUG2Z/whkd), [YASB](https://github.com/amnweb/yasb), [Windows Terminal](https://github.com/microsoft/terminal), [PowerShell](https://github.com/PowerShell/PowerShell), [AutoHotkey](https://www.autohotkey.com/), [Spicetify](https://spicetify.app/), [Vencord](https://vencord.dev/), and [Neovim](https://neovim.io/) ([NvChad](https://nvchad.com/))
-
-
-
-
-
-
