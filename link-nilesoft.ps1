@@ -1,8 +1,9 @@
-# Link Nilesoft Shell configuration files from dotfiles to the installation directory
+# Install Nilesoft Shell if missing and link configuration files from dotfiles
 
 param (
     [string]$DotfilesDir = "$PSScriptRoot\nilesoft-shell",
-    [string]$InstallDir  = "C:\Program Files\Nilesoft Shell"
+    [string]$InstallDir  = "C:\Program Files\Nilesoft Shell",
+    [string]$WingetId    = "Nilesoft.Shell"
 )
 
 $ErrorActionPreference = "Stop"
@@ -11,13 +12,24 @@ $srcShell   = Join-Path $DotfilesDir "shell.nss"
 $srcImports = Join-Path $DotfilesDir "imports"
 $dstShell   = Join-Path $InstallDir "shell.nss"
 $dstImports = Join-Path $InstallDir "imports"
+$shellExe   = Join-Path $InstallDir "shell.exe"
 
 if (-not (Test-Path $srcShell) -or -not (Test-Path $srcImports)) {
     throw "Incomplete dotfiles source: make sure '$DotfilesDir' contains shell.nss and the imports directory."
 }
 
+# Install Nilesoft Shell automatically via winget if shell.exe is not present yet
+if (-not (Test-Path $shellExe)) {
+    if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
+        throw "Nilesoft Shell is not installed and winget was not found. Install Nilesoft Shell manually first."
+    }
+
+    Write-Host "Installing Nilesoft Shell ($WingetId) via winget..." -ForegroundColor Cyan
+    winget install --id $WingetId --exact --source winget --silent --accept-package-agreements --accept-source-agreements
+}
+
 if (-not (Test-Path $InstallDir)) {
-    throw "Installation directory '$InstallDir' was not found."
+    throw "Installation directory '$InstallDir' was not found after installation."
 }
 
 # Stop running shell.exe instance before replacing or linking config files
@@ -44,10 +56,9 @@ foreach ($item in @(
 New-Item -ItemType SymbolicLink -Path $dstShell -Target $srcShell | Out-Null
 New-Item -ItemType SymbolicLink -Path $dstImports -Target $srcImports | Out-Null
 
-# Restart Nilesoft Shell so the linked configuration is loaded
-$shellExe = Join-Path $InstallDir "shell.exe"
+# Start or restart Nilesoft Shell so the linked configuration is active
 if (Test-Path $shellExe) {
     Start-Process $shellExe
 }
 
-Write-Host "Done: shell.nss and imports are now linked to dotfiles." -ForegroundColor Green
+Write-Host "Done: Nilesoft Shell is ready and linked to dotfiles." -ForegroundColor Green
