@@ -33,6 +33,7 @@ Personal configuration for **Windows 11 (Crimson Jabami Yumeko)** managed using 
 | **Editor** | Neovim (NvChad) | `nvim/` |
 | **Keybindings** | AutoHotkey | `autohotkey/` |
 | **Apps & Music** | Spicetify + Vencord | `spicetify/` & `vencord/` |
+| **Context Menu** | Nilesoft Shell (Crimson & transparency) | `nilesoft-shell/` & `link-nilesoft.ps1` |
 
 ---
 
@@ -68,6 +69,10 @@ Afterward, open **Spotify** and **Discord** once to sign in, then open a new ter
 cd "$HOME\dotfiles"
 powershell -ExecutionPolicy Bypass -File .\dotfiles.ps1 restore
 ```
+To install and link **Nilesoft Shell** (`shell.nss` and `imports`) directly from PowerShell (run as Administrator):
+
+```powershell
+.\link-nilesoft.ps1
 
 ---
 
