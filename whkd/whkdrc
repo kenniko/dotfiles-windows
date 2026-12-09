@@ -1,0 +1,59 @@
+﻿.shell powershell
+
+# Catatan: keybind utama saat ini ditangani oleh AutoHotkey v2 (~/.config/app-keybinds.ahk)
+# agar mendukung Scratchpad Discord (Win+D), Spotify (Win+M), dan toggle YASB (Win+B).
+# File ini diselaraskan menggunakan modifier WIN supaya tidak bentrok dengan Alt+shortcut aplikasi.
+
+win + o                 : taskkill /f /im whkd.exe; Start-Process whkd -WindowStyle hidden
+win + shift + o         : komorebic reload-configuration
+win + shift + r         : komorebic retile
+
+# Apps
+win + t                 : start wt
+win + w                 : start chrome
+win + shift + w         : start chrome --incognito
+win + c                 : start code
+win + e                 : start explorer
+
+# Window management
+win + q                 : komorebic close
+win + f                 : komorebic toggle-monocle
+win + v                 : komorebic toggle-float
+
+# Focus & move windows
+win + left              : komorebic focus left
+win + down              : komorebic focus down
+win + up                : komorebic focus up
+win + right             : komorebic focus right
+win + shift + left      : komorebic move left
+win + shift + down      : komorebic move down
+win + shift + up        : komorebic move up
+win + shift + right     : komorebic move right
+
+# Resize
+win + alt + left        : komorebic resize-axis horizontal decrease
+win + alt + right       : komorebic resize-axis horizontal increase
+win + alt + up          : komorebic resize-axis vertical decrease
+win + alt + down        : komorebic resize-axis vertical increase
+
+# Workspaces
+win + 1                 : komorebic focus-workspace 0
+win + 2                 : komorebic focus-workspace 1
+win + 3                 : komorebic focus-workspace 2
+win + 4                 : komorebic focus-workspace 3
+win + 5                 : komorebic focus-workspace 4
+win + 6                 : komorebic focus-workspace 5
+win + 7                 : komorebic focus-workspace 6
+win + 8                 : komorebic focus-workspace 7
+win + 9                 : komorebic focus-workspace 8
+
+# Move windows across workspaces
+win + alt + 1           : komorebic move-to-workspace 0
+win + alt + 2           : komorebic move-to-workspace 1
+win + alt + 3           : komorebic move-to-workspace 2
+win + alt + 4           : komorebic move-to-workspace 3
+win + alt + 5           : komorebic move-to-workspace 4
+win + alt + 6           : komorebic move-to-workspace 5
+win + alt + 7           : komorebic move-to-workspace 6
+win + alt + 8           : komorebic move-to-workspace 7
+win + alt + 9           : komorebic move-to-workspace 8

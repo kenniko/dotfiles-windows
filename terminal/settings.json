@@ -1,0 +1,113 @@
+{
+  "$help": "https://aka.ms/terminal-documentation",
+  "$schema": "https://aka.ms/terminal-profiles-schema",
+  "actions": [],
+  "copyFormatting": "none",
+  "copyOnSelect": false,
+  "defaultProfile": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+  "keybindings": [
+    {
+      "id": "Terminal.CopyToClipboard",
+      "keys": "ctrl+shift+c"
+    },
+    {
+      "id": "Terminal.PasteFromClipboard",
+      "keys": "ctrl+v"
+    },
+    {
+      "id": "Terminal.DuplicatePaneAuto",
+      "keys": "alt+shift+d"
+    }
+  ],
+  "launchMode": "focus",
+  "newTabMenu": [
+    {
+      "type": "remainingProfiles"
+    }
+  ],
+  "profiles": {
+    "defaults": {
+      "colorScheme": "Crimson",
+      "font": {
+        "face": "JetBrainsMono Nerd Font"
+      }
+    },
+    "list": [
+      {
+        "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+        "hidden": false,
+        "name": "Windows PowerShell"
+      },
+      {
+        "commandline": "%SystemRoot%\\System32\\cmd.exe",
+        "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+        "hidden": false,
+        "name": "Command Prompt"
+      },
+      {
+        "guid": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+        "hidden": false,
+        "name": "PowerShell",
+        "opacity": 85,
+        "source": "Windows.Terminal.PowershellCore",
+        "useAcrylic": false
+      },
+      {
+        "guid": "{b453ae62-4e3d-5e58-b989-0a998ec441b8}",
+        "hidden": false,
+        "name": "Azure Cloud Shell",
+        "source": "Windows.Terminal.Azure"
+      }
+    ]
+  },
+  "schemes": [
+    {
+      "background": "#140A0C",
+      "black": "#2A1215",
+      "blue": "#C94A5A",
+      "brightBlack": "#5A3A40",
+      "brightBlue": "#FF758F",
+      "brightCyan": "#FFD7D7",
+      "brightGreen": "#F4A3A8",
+      "brightPurple": "#E07A8C",
+      "brightRed": "#FF6B6B",
+      "brightWhite": "#F0E6E6",
+      "brightYellow": "#FFB3BA",
+      "cursorColor": "#E63946",
+      "cyan": "#E8999E",
+      "foreground": "#F0E6E6",
+      "green": "#D95D69",
+      "name": "Crimson",
+      "purple": "#A63A50",
+      "red": "#E63946",
+      "selectionBackground": "#3A1A1E",
+      "white": "#D9C5C7",
+      "yellow": "#FF6B6B"
+    },
+    {
+      "background": "#1A1B26",
+      "black": "#414868",
+      "blue": "#7AA2F7",
+      "brightBlack": "#565F89",
+      "brightBlue": "#7AA2F7",
+      "brightCyan": "#7DCFFF",
+      "brightGreen": "#73DACA",
+      "brightPurple": "#BB9AF7",
+      "brightRed": "#F7768E",
+      "brightWhite": "#C0CAF5",
+      "brightYellow": "#E0AF68",
+      "cursorColor": "#C0CAF5",
+      "cyan": "#7DCFFF",
+      "foreground": "#A9B1D6",
+      "green": "#73DACA",
+      "name": "Tokyo Night",
+      "purple": "#BB9AF7",
+      "red": "#F7768E",
+      "selectionBackground": "#28344A",
+      "white": "#C0CAF5",
+      "yellow": "#E0AF68"
+    }
+  ],
+  "themes": []
+}

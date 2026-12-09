@@ -1,0 +1,752 @@
+/*VARIABLES AND SOME DEFAULT SETTINGS*/
+:root {
+    --rosewater: #cfc9c2;
+    --flamingo: #ff6b6b;
+    --pink: #cfc9c2;
+    --mauve: #cfc9c2;
+    --red: #e63946;
+    --maroon: #e63946;
+    --peach: #ff6b6b;
+    --peachedit: #cfc9c2;
+    --peachedit2: #ff6b6b;
+    --yellow: #ff6b6b;
+    --green: #7fb8b8;
+    --teal: #7fb8b8;
+    --sky: #7fb8b8;
+    --sapphire: #f4a3a8;
+    --blue: #f4a3a8;
+    --lavender: #f0e6e6;
+    --text: #d9c5c7;
+    --subtext1: #8a5a60;
+    --subtext0: #3a1a1e;
+    --overlay2: #b08a8f;
+    --overlay1: #9a6a70;
+    --overlay0: #8a5a60;
+    --surface2: #2a1215;
+    --surface1: #1f1013;
+    --base: #140a0c;
+    --winbutton: #d9c5c7;
+    --icon: #ff6b6b;
+    --basetransparent: rgba(20, 10, 12, 0.85);
+    --mantle: rgba(26, 12, 15, 0.96);
+    --crust: rgba(14, 7, 8, 0.98);
+}
+*{
+    font-size: 12px;
+    color: var(--text);
+    font-weight: 600;
+    font-family: "JetBrainsMono NFP";
+    margin: 0;
+    padding: 0;
+}
+/*GENERAL CONFIGRATIONS*/
+.yasb-bar {
+    padding: 0 6px;
+    margin: 0;
+    background-color: var(--basetransparent);
+    border-radius: 12px;
+}
+.widget {
+    padding: 0 6px;
+    margin: 0 3px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 107, 107, 0);
+}
+.widget .icon {
+    font-size: 18px;
+}
+.widget .label {
+    color: var(--text);
+}
+/*WIDGET*/
+.home-widget {
+    margin: 5px 2px 5px 4px;
+    padding: 0 8px;
+    background-color: var(--surface2);
+    border-radius: 10px;
+}
+.home-widget .icon {
+    color: var(--icon);
+    font-size: 15px;
+}
+/*HOME WIDGET DROPDOWN*/
+.home-menu {
+    background-color: var(--mantle);
+    padding: 4px;
+    margin-left: 0px;
+    border-radius: 10px;
+    border: 1px solid var(--subtext0);
+}
+.home-menu .menu-item {
+    padding: 6px 48px 7px 16px;
+    font-size: 12px;
+    font-family: 'Segoe UI';
+    font-weight: 600;
+    border-radius: 6px;
+}
+.home-menu .menu-item:hover {
+    background-color: rgba(255, 107, 107, 0.16);
+    color: var(--lavender);
+}
+.home-menu .separator {
+    max-height: 1px;
+    background-color: rgba(255, 107, 107, 0.25);
+}
+/*KOMOREBI WORKSPACES WIDGET*/
+.komorebi-workspaces {
+    margin: 5px 2px;
+    padding: 0 6px;
+    background-color: var(--surface2);
+    border-radius: 10px;
+}
+.komorebi-active-layout .label {
+    margin: 0 6px;
+    padding-bottom: 0px;
+    font-size: 13px;
+    color: var(--base);
+}
+
+.komorebi-active-layout {
+    background-color: var(--icon);
+    border: 0px solid var(--icon);
+    margin: 5px 2px;
+    border-radius: 10px;
+}
+
+.komorebi-layout-menu {
+    background-color: var(--base);
+    border: 0px solid var(--text);
+    border-radius: 6px;
+}
+.komorebi-layout-menu .menu-item {
+    padding: 8px 10px;
+    font-size: 15px;
+    color: var(--text); 
+    font-weight: 600;
+}
+.komorebi-layout-menu .menu-item-icon {
+    color: var(--text);
+    font-size: 15px;
+}
+.komorebi-layout-menu .menu-item-text {
+    font-family: 'Segoe UI';
+    padding-left:0px;
+    font-size: 12px;
+} 
+.komorebi-layout-menu .menu-item:hover {
+    background-color:rgba(128, 130, 158, 0.15);
+    color: #fff;
+} 
+.komorebi-layout-menu .separator {
+    max-height: 1px;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+.komorebi-workspaces .offline-status {
+    color: #2a1215;
+    font-size: 12px;
+    padding: 0 4px;
+    font-weight: 600;
+}
+.komorebi-workspaces .ws-btn {
+    border: none;
+    background-color: var(--overlay2);
+    margin: 0px 4px;
+    padding: 0;
+    color: rgba(0, 0, 0, 0);
+    border-radius: 5px;
+    height: 10px;
+    width: 10px;
+}
+.komorebi-workspaces .ws-btn.populated {
+    background-color: var(--sky);
+}
+.komorebi-workspaces .ws-btn.active {
+    color: rgba(149, 177, 255, 0);
+    background-color: #ff6b6b;
+    width: 36px;
+    height: 10px;
+    border-radius: 5px;
+}
+/*WEATHER WIDGET*/
+.weather-widget {
+    padding: 0 6px;
+}
+.weather-widget .icon {
+    color: var(--yellow);
+    padding: 6px;
+}
+.weather-widget .label {
+    font-size: 13px;
+    font-family: "JetBrainsMono NFP";
+}
+/*ACTIVE WINDOW WIDGET*/
+.active-window-widget {
+    margin: 5px 2px;
+    padding: 0 8px;
+    background-color: var(--surface2);
+    border-radius: 10px;
+}
+.active-window-widget .label {
+    font-size: 12px;
+    font-family: "JetBrainsMono NFP";
+    color: var(--text);
+}
+.active-window-widget .icon {
+    padding-right: 6px;
+    border: none;
+}
+/*CLOCK - CALENDAR WIDGET*/
+.clock-widget .label {
+    font-size: 13px;
+    font-family: "JetBrainsMono NFP";
+    color: var(--base);
+    font-weight: bold;
+    padding: 0 6px;
+}
+
+.clock-widget {
+    margin: 5px 2px;
+    padding: 0 6px;
+    border: 0px solid var(--red);
+    border-radius: 10px;
+    background-color: var(--red);
+}
+
+/*CLOCK - CALENDAR WIDGET DROPDOWN*/
+.calendar {
+    background-color: var(--base);
+    padding-right: 8px;
+    border: 1px solid var(--base);
+    border-radius: 6px;
+}
+.calendar .calendar-table,
+.calendar .calendar-table::item {
+    background-color: #140a0c;
+    color: #d9c5c7;
+    font-family: 'Segoe UI';
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;  
+}
+.calendar .calendar-table::item:selected {
+    color: #d9c5c7;
+}
+.calendar .day-label {
+    margin-top: 20px;
+}
+.calendar .day-label,
+.calendar .month-label,
+.calendar .date-label {
+    font-family: 'Segoe UI';
+    font-size: 16px;
+    color: #d9c5c7;
+    font-weight: 700;
+    min-width: 180px;
+    max-width: 180px;
+}
+.calendar .month-label {
+    font-weight: normal;
+}
+.calendar .date-label {
+    font-size: 88px;
+    font-weight: 900;
+    color: #d9c5c7;
+    margin-top: -20px;
+}
+/*DISK WIDGET*/
+.disk-widget {
+    padding: 0;
+}
+/*DISK DROPDOWN*/
+.disk-group {
+    background-color: var(--mantle);    
+}
+.disk-group-row {
+    min-width: 220px;
+    max-width: 220px;
+    max-height: 40px;
+    margin: 0;
+    padding: 0;
+    border-radius: 6px;
+    border: 1px solid rgba(128, 128, 128, 0);
+}
+.disk-group-row:hover {
+    background-color:rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.disk-group-label-bar{
+    max-height: 8px;
+    border:0px solid rgba(128, 128, 128, 0);
+    background-color: rgba(148, 226, 213, 0.3);
+    border-radius: 4px;
+}
+.disk-group-label-bar::chunk{
+    background-color: rgba(148, 226, 213, 1);
+    border-radius: 4px;
+}
+.disk-group-label {
+    font-size: 13px;
+}
+.disk-group-label-size {
+    font-size: 12px;
+    color: rgba(205, 214, 244, 0.5);
+}
+/*AUDIO WIDGET*/
+.volume-widget {
+    margin: 5px 2px;
+    border: 0px solid var(--text);
+    border-radius: 10px;
+    background-color: var(--surface2);
+    padding: 0 6px;
+}
+.volume-widget .icon {
+    padding: 0 4px;
+    color: var(--icon);
+}
+.volume-widget .label {
+    font-size: 12px;
+    font-family: "JetBrainsMono NFP";
+    color: var(--text);
+    padding-right: 4px;
+}
+/*AUDIO DROPDOWN*/
+.audio-menu {
+    background-color: var(--mantle);
+    border-radius: 10px;
+    border: 1px solid var(--subtext0);
+}
+.audio-container .device {
+    font-family: "JetBrainsMono NFP";
+    background-color: transparent;
+    border: none;
+    padding: 6px 8px 6px 4px;
+    margin: 2px 0;
+    font-size: 13px;
+    border-radius: 6px;
+}
+.audio-container .device.selected {
+    background-color: rgba(255, 107, 107, 0.16);
+}
+.audio-container .device:hover {
+    background-color: rgba(255, 107, 107, 0.1);
+}
+
+/*MEDIA WIDGET*/
+.media-widget {
+    margin: 5px 2px;
+    background-color: var(--surface2);
+    border: 0px solid var(--surface2);
+    border-radius: 10px;
+    padding: 0 6px;
+}
+.media-widget .label {
+    font-family: "JetBrainsMono NFP";
+    font-size: 12px;
+    color: var(--text);
+    padding-right: 6px;
+}
+.media-widget .btn {
+    color: var(--icon);
+    padding-top: 1px;
+}
+.media-widget .icon{
+    padding-left: 4px;
+    color: var(--icon);
+}
+/*NOTIFICATIONS WIDGET*/
+.notifications-widget {
+    margin: 5px 2px;
+    padding: 0 8px;
+    background-color: var(--surface2);
+    border-radius: 10px;
+}
+.notifications-widget .icon {
+    color: var(--icon);
+    font-size: 14px;
+}
+.notifications-widget .label {
+    color: var(--text);
+    font-size: 12px;
+}
+/*CPU & MEMORY WIDGET*/
+.cpu-widget,
+.memory-widget {
+    margin: 5px 2px;
+    padding: 0 8px;
+    background-color: var(--surface2);
+    border-radius: 10px;
+}
+.cpu-widget .icon,
+.memory-widget .icon {
+    color: var(--icon);
+    font-size: 13px;
+    padding-right: 4px;
+}
+.cpu-widget .label,
+.memory-widget .label {
+    color: var(--text);
+    font-size: 12px;
+    font-family: "JetBrainsMono NFP";
+}
+/*WALLPAPERS WIDGET*/
+.wallpapers-widget {
+    padding: 0 6px;
+    margin: 5px 2px;
+    background-color: var(--surface2);
+    border-radius: 10px;
+}
+.wallpapers-widget .icon,
+.wallpapers-widget .label {
+    color: var(--sapphire);
+}
+/*WALLPAPERS GALLERY*/
+.wallpapers-gallery-window {
+    background-color: #140a0c;
+    border: 0;
+    margin: 0;
+}
+.wallpapers-gallery-buttons {
+    font-size: 12px;
+    font-family: 'Bahnschrift';
+    background-color:#2a1215;
+    color: white;
+    border: none;
+    font-size: 14px;
+    padding: 8px 0;
+    border-radius: 8px;
+    margin:0 8px 8px 8px;
+    width: 600px;
+}
+
+/*MEDIA POPUP*/
+.media-menu {
+  min-width: 416px;
+  max-width: 416px;
+  background-color: var(--base);
+  border-radius: 6px;
+  border: 2px solid var(--base);
+}
+.media-menu .thumbnail {
+  border: 4px solid var(--text);
+  border-radius: 6px;
+}
+.media-menu .title,
+.media-menu .artist,
+.media-menu .source {
+  font-size: 16px;
+  font-weight: bold;
+  font-family: Arial;
+  color: var(--text);
+  margin-left: 10px;
+}
+.media-menu .artist {
+  font-size: 13px;
+  color: var(--subtext1);
+  margin-top: 5px;
+  margin-bottom: 0px;
+}
+.media-menu .source {
+  font-size: 14px;
+  color: var(--base);
+  font-weight: bold;
+  font-family: Arial;
+  border-radius: 6px;
+  background-color: var(--text);
+  padding: 2px 6px;
+}
+.media-menu .source.firefox {
+  background-color: #ff583b;
+  color: #f0e6e6;
+}
+.media-menu .source.spotify {
+  background-color: #4f8f8f;
+  color: #f0e6e6;
+}
+.media-menu .source.edge {
+  background-color: #e63946;
+  color: #f0e6e6;
+}
+.media-menu .source.windows-media {
+  background-color: #e63946;
+  color: #f0e6e6;
+}
+.media-menu .btn {
+  font-family: "Segoe Fluent Icons";
+  font-size: 14px;
+  font-weight: bold;
+  min-width: 40px;
+  max-width: 40px;
+  min-height: 40px;
+  max-height: 40px;
+  color: var(--text);
+}
+.media-menu .btn.prev {
+  margin-left: 10px;
+  color: var(--text);
+}
+.media-menu .btn:hover {
+  color: var(--icon);
+  background-color: transparent;
+}
+.media-menu .btn.play {
+  background-color: var(--base);
+  font-size: 20px;
+}
+.media-menu .btn.disabled:hover,
+.media-menu .btn.disabled {
+  color: var(--text);
+  background-color: rgba(0, 0, 0, 0);
+}
+.media-menu .playback-time {
+  font-size: 14px;
+  font-family: Arial;
+  font-weight: bold;
+  color: var(--text);
+  margin-top: 12px;
+  min-width: 100px;
+}
+.media-menu .progress-slider {
+  height: 10px;
+  border-radius: 3px;
+  color: var(--text);
+}
+.media-menu .progress-slider::groove {
+  background: var(--subtext0);
+  height: 4px;
+  border-radius: 3px;
+}
+.media-menu .progress-slider::groove:hover {
+  background: var(--subtext0);
+  height: 6px;
+  border-radius: 3px;
+}
+.media-menu .progress-slider::sub-page {
+  background: var(--text);
+  border-radius: 6px;
+  height: 4px;
+}
+
+.wallpapers-gallery-buttons:hover {
+    background-color:#3a1a1e;
+}
+.wallpapers-gallery-image {
+    border: 4px solid transparent;
+    border-radius: 10px;
+}
+.wallpapers-gallery-image:hover {
+    border: 4px solid rgb(66, 68, 83);
+}
+.wallpapers-gallery-image.focused {
+    border: 4px solid #f4a3a8;
+}
+/*POWER WIDGET*/
+.power-menu-widget {
+    padding: 0 8px;
+    margin: 5px 4px 5px 2px;
+    background-color: var(--surface2);
+    border-radius: 10px;
+}
+.power-menu-widget .label {
+    color: var(--red);
+    font-size: 15px;
+}
+/*POWER MENU POPUP*/
+.uptime {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: var(--text);
+    font-weight: 600;
+    font-family: "JetBrainsMono NFP";
+}
+.power-menu-popup .button {
+    padding: 0;
+    width: 160px;
+    height: 240px;
+    border-radius: 14px;
+    background-color: rgba(31, 16, 19, 0.9);
+    font-family: "JetBrainsMono NFP";
+    color: var(--lavender);
+    border: 2px solid var(--subtext0);
+}
+.power-menu-popup .button.hover {
+    background-color: var(--surface2);
+    border: 2px solid var(--icon);
+}
+.power-menu-popup .button .label {
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    font-family: "JetBrainsMono NFP";
+}
+.power-menu-popup .button .icon {
+    font-size: 64px;
+    padding-top: 54px;
+    color: var(--icon);
+}
+.power-menu-popup .button.cancel .icon {
+    color: var(--red);
+}
+.power-menu-popup .button.cancel .label {
+    color: var(--red);
+}
+.cava-widget {
+    padding: 0 8px;
+    margin: 5px 2px;
+    border: 0px solid var(--surface2);
+    border-radius: 10px;
+    background-color: var(--surface2);
+}
+/*GITHUB WIDGET*/
+.github-widget {
+    padding: 0;
+}
+.github-widget .icon {
+    font-size: 16px;
+}
+/*GITHUB DROPDOWN*/
+.github-menu    {
+    background-color:  rgba(17, 17, 27, 0.2);
+    max-height: 500px;
+    min-height: 500px;
+    min-width: 420px;
+}
+.github-menu .header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 15px;
+    font-weight: 400;
+    font-family: 'Segoe UI';
+    padding: 8px;
+    color: white;
+    background-color: rgba(17, 17, 27, 0.75);
+}
+.github-menu .footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 12px;
+    padding: 4px 8px 6px 8px;
+    font-family: 'Segoe UI';
+    color: #b08a8f;
+    background-color: rgba(17, 17, 27, 0.75);
+}
+.github-menu .contents {
+    background-color:  rgba(17, 17, 27, 0.2);
+}
+.github-menu .contents .item {
+    min-height: 40px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+}
+.github-menu .contents .item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0);
+}
+.github-menu .contents .item .title,
+.github-menu .contents .item .description {
+    color: #b08a8f;
+    font-family: Segoe UI;
+}
+.github-menu .contents .item .title {
+    font-size: 14px;
+    font-weight: 600; 
+}
+.github-menu .contents .item .description {
+    font-size: 12px;
+    font-weight: 500
+}
+.github-menu .contents .item.new .title,
+.github-menu .contents .item.new .description {
+    color: #ffffff
+}
+.github-menu .contents .item .icon {
+    font-size: 16px;
+    padding-right: 0;
+    padding-left: 8px;
+    padding-right: 4px;
+    color: #b08a8f;
+}
+.github-menu .contents .item.new .icon {
+    color: #7fb8b8;
+}
+
+/*SYSTEM TRAY*/
+.systray {
+  padding: 0;
+  margin: 0;
+  border: 0px solid var(--base);
+  padding-bottom: 0px;
+  padding-right: 5px;
+  padding-left: 5px;
+  border-radius: 6px;
+  padding-bottom: 0px;
+}
+.systray .button {
+  background: transparent;
+  margin-bottom: 5px;
+  margin-top: 5px;
+  padding-bottom: 0px;
+  
+}
+.systray .unpinned-visibility-btn {
+  border-radius: 6px;
+  color: var(--text);
+  font-family: "Segoe Fluent Icons";
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.systray .label {
+    background-color: #7fb8b8;
+}
+
+.taskbar-widget {
+    padding-left: -2;
+}
+
+.taskbar-widget .app-container {
+    border: 0px solid var(--text);
+    margin: 4px 2px;
+    border-radius: 6px;
+    padding: 0 4px;
+    padding-bottom: 0px;
+    background-color: var(--green);
+}
+.taskbar-widget .app-container.foreground {
+    background-color: var(--icon);
+    border: 0px solid var(--text);
+    border-radius: 6px;
+}
+.taskbar-widget .app-container.flashing {
+    background-color: rgba(255, 106, 106, 0.63);
+}
+.taskbar-widget .app-container.running {
+    background-color: var(--text);
+    border: 0px solid var(--base);
+    border-radius: 6px;
+}
+.taskbar-widget .app-container:hover {
+    background-color: var(--red)
+}
+.taskbar-widget .app-container .app-title {
+    padding-top: 0;
+    padding-left: 4px;
+    color: var(--base);
+}
+/* Taskbar preview popup is very limited in styling options, do not use margins/paddings here */
+.taskbar-preview {
+    border-radius: 8px; 
+    background-color: var(--base); 
+}
+.taskbar-preview.flashing { 
+    background-color: #7f434a;
+}
+.taskbar-preview .header {
+    padding-bottom: 12px;
+    padding-top: 4px;
+}
+.taskbar-preview .header .title {
+    color: var(--text);
+    font-family: "Segoe UI";
+    font-weight: 600;
+    font-size: 13px;
+}
