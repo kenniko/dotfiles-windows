@@ -32,11 +32,11 @@ $items = @(
     @{ Name = 'whkdrc';                Pc = "$H\.config\whkdrc";                   Repo = 'whkd\whkdrc' },
     @{ Name = 'AutoHotkey keybinds';   Pc = "$H\.config\app-keybinds.ahk";         Repo = 'autohotkey\app-keybinds.ahk' },
     @{ Name = 'YASB';                  Pc = "$H\.config\yasb";                     Repo = 'yasb' },
-    @{ Name = 'fastfetch';           Pc = "$H\.config\fastfetch";       Repo = 'fastfetch' },
+    @{ Name = 'fastfetch';             Pc = "$H\.config\fastfetch";                Repo = 'fastfetch' },
     @{ Name = 'Windows Terminal';      Pc = "$wtDir\settings.json";                Repo = 'terminal\settings.json' },
     @{ Name = 'Spicetify TUI theme';   Pc = "$env:APPDATA\spicetify\Themes\TUI";   Repo = 'spicetify\Themes\TUI' },
     @{ Name = 'PowerShell 7 profile';  Pc = "$docs\PowerShell\Microsoft.PowerShell_profile.ps1"; Repo = 'powershell\Microsoft.PowerShell_profile.ps1' },
-    @{ Name="Neovim (NvChad)"; Pc="$env:LOCALAPPDATA\nvim"; Repo="nvim" }
+    @{ Name = "Neovim (NvChad)";       Pc = "$env:LOCALAPPDATA\nvim";              Repo = "nvim" }
 )
 
 # Discord theme folder depends on the client in use
@@ -317,7 +317,7 @@ function Do-Backup {
         foreach ($h in $left) { Write-Host ("  {0}:{1}" -f $h.Path.Substring($repo.Length + 1), $h.LineNumber) }
     }
     Write-Host ""
-    Write-Host "Done. Next: git add -A ; git commit -m `"update`" ; git push"
+    Write-Host "Done. Next: git add -A ; git commit -m `"Crimson Jabami Yumeko`" ; git push"
 }
 
 # --------------------------------------------------------------- INSTALL
@@ -521,6 +521,17 @@ public class DotfilesWallpaper {
         }
     }
 
+    # Nilesoft Shell: install (via winget if missing) + symlink config + start
+    $linkNilesoft = Join-Path $repo 'link-nilesoft.ps1'
+    if (Test-Path $linkNilesoft) {
+        Write-Host "== Setting up Nilesoft Shell =="
+        try {
+            & $linkNilesoft -DotfilesDir (Join-Path $repo 'nilesoft-shell')
+        } catch {
+            Write-Host "  - Nilesoft Shell setup failed (run PowerShell as Administrator): $($_.Exception.Message)"
+        }
+    }
+
     Write-Host ""
     Write-Host "Done. Remaining manual steps:"
     Write-Host "  1. Discord: open Settings -> Vencord -> Themes and enable 'system24-crimson'"
@@ -539,5 +550,3 @@ switch ($Action) {
     'install' { Do-Install }
     'restore' { Do-Restore }
 }
-
-
