@@ -532,6 +532,13 @@
         "id": "Discord.exe",
         "matching_strategy": "Equals"
       }
+    ],
+    "ignore": [
+      {
+        "kind": "Exe",
+        "id": "Discord.exe",
+        "matching_strategy": "Equals"
+      }
     ]
   },
   "DiscordCanary": {
@@ -2373,14 +2380,21 @@
     ]
   },
   "Spotify": {
-    "tray_and_multi_window": [
-      {
-        "kind": "Exe",
-        "id": "Spotify.exe",
-        "matching_strategy": "Equals"
-      }
-    ]
-  },
+   "tray_and_multi_window": [
+     {
+       "kind": "Exe",
+       "id": "Spotify.exe",
+       "matching_strategy": "Equals"
+     }
+   ],
+   "ignore": [
+     {
+       "kind": "Exe",
+       "id": "Spotify.exe",
+       "matching_strategy": "Equals"
+     }
+   ]
+ },
   "Steam": {
     "layered": [
       {
